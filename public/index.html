@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Web-Based Text Encryption Tool</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <h1>Text Encryption Lab</h1>
+        <p class="tagline">
+          Enter text, choose a method, and encrypt or decrypt on the server. Use <strong>Compute SHA-256</strong> for a digest without picking the dropdown first. Symmetric methods support an optional passphrase (otherwise a demo default is used — coursework only, not for real secrets).
+        </p>
+      </header>
+
+      <main class="card">
+        <section class="field">
+          <label for="plainInput">Plain text or ciphertext</label>
+          <textarea id="plainInput" rows="6" placeholder="Type your message here…" spellcheck="false"></textarea>
+        </section>
+
+        <div class="row">
+          <section class="field grow">
+            <label for="algorithm">Encryption method</label>
+            <select id="algorithm">
+              <option value="">— Select a method —</option>
+              <option value="caesar">Caesar cipher</option>
+              <option value="aes">AES-256-CBC</option>
+              <option value="tripledes">Triple-DES (3DES-CBC)</option>
+              <option value="base64">Base64 encoding</option>
+              <option value="rsa">RSA-OAEP (2048-bit, short messages)</option>
+              <option value="sha256">SHA-256 (hash)</option>
+            </select>
+          </section>
+          <section class="field narrow" id="caesarWrap">
+            <label for="caesarShift">Shift (1–25)</label>
+            <input type="number" id="caesarShift" min="1" max="25" value="13" />
+          </section>
+        </div>
+
+        <section class="field" id="passphraseWrap">
+          <label for="passphrase">Passphrase (AES / Triple-DES; optional)</label>
+          <input type="password" id="passphrase" autocomplete="off" placeholder="Leave blank to use demo default" />
+        </section>
+
+        <p class="hint" id="rsaHint" hidden>
+          RSA accepts up to 190 bytes of UTF-8 text. For longer content, use AES or Triple-DES.
+        </p>
+
+        <p class="hint decrypt-hint">
+          To decrypt: put ciphertext in the top box (same method and passphrase/shift as when you encrypted). After encrypting, use <strong>Load output → input</strong> so you are not still decrypting your original message.
+        </p>
+
+        <div class="actions">
+          <button type="button" id="btnEncrypt" class="btn primary">Encrypt</button>
+          <button type="button" id="btnDecrypt" class="btn">Decrypt</button>
+          <button type="button" id="btnLoadOutput" class="btn">Load output → input</button>
+          <button type="button" id="btnHash" class="btn accent">Compute SHA-256</button>
+        </div>
+
+        <p class="error" id="errorMsg" hidden></p>
+
+        <section class="field">
+          <div class="output-head">
+            <label for="output">Output</label>
+            <div class="output-actions">
+              <button type="button" id="btnCopy" class="btn small">Copy</button>
+            </div>
+          </div>
+          <textarea id="output" rows="6" readonly placeholder="Ciphertext or recovered text appears here…"></textarea>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Node.js crypto backend · Educational use only</span>
+      </footer>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
